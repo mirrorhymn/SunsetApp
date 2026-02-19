@@ -1,0 +1,431 @@
+/* ===================================================
+   YEAR VIEW - Оптимизированные стили
+   =================================================== */
+
+/* Импорт шрифта */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap');
+
+/* ============================================
+   HEADER - Шапка года
+   ============================================ */
+
+.year-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+.year-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.year-title {
+    font-size: clamp(24px, 6vw, 28px);
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+}
+
+.year-tag {
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.year-tag:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.year-tag-input {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 4px 10px;
+    max-width: 140px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.year-edit-btn {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.year-edit-btn:active {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(0.9);
+}
+
+.year-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.icon-btn:active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(0.9);
+}
+
+/* ============================================
+   QUARTER NAVIGATION - Навигация по кварталам
+   ============================================ */
+
+.quarter-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.nav-arrow {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.nav-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.nav-arrow:not(:disabled):active {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(0.9);
+}
+
+.quarter-indicators {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.quarter-dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+}
+
+.quarter-dot.active {
+    width: 32px;
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+.quarter-dot:not(.active):active {
+    transform: scale(1.2);
+}
+
+/* ============================================
+   QUARTER VIEW - Контент квартала
+   ============================================ */
+
+.quarter-view {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 20px;
+    min-height: 0;
+}
+
+.quarter-title {
+    font-size: clamp(16px, 4vw, 18px);
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 20px 0;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.3px;
+}
+
+.quarter-months {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+/* ============================================
+   MONTH CARD - Карточка месяца
+   ============================================ */
+
+.month-card-beautiful {
+    min-height: clamp(110px, 25vh, 180px);
+    border-radius: 20px;
+    padding: clamp(18px, 5vw, 24px);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    font-family: 'Inter', sans-serif;
+}
+
+.month-card-beautiful:active {
+    transform: scale(0.98);
+}
+
+.month-card-beautiful.current-month {
+    box-shadow: 
+        0 0 0 3px var(--primary), 
+        0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.month-card-header-beautiful {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.month-card-name-beautiful {
+    font-size: clamp(18px, 5vw, 22px);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.month-action-btn-beautiful {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.month-action-btn-beautiful:active {
+    transform: scale(0.9);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.month-note-beautiful {
+    font-size: clamp(12px, 3vw, 13px);
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: auto;
+    min-height: 18px;
+    word-break: break-word;
+}
+
+.month-note-placeholder-beautiful {
+    font-size: clamp(11px, 3vw, 12px);
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+    cursor: pointer;
+}
+
+.month-note-input {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.month-note-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================
+   THEME GRADIENTS - Градиенты месяцев
+   ============================================ */
+
+/* Sakura Theme */
+:root[data-theme="sakura"] {
+    --month-0:  linear-gradient(135deg, #FFB6C8 0%, #E8A0B8 100%);
+    --month-1:  linear-gradient(135deg, #FF9EB5 0%, #F0B8C8 100%);
+    --month-2:  linear-gradient(135deg, #F5C6D0 0%, #FFD4DD 100%);
+    --month-3:  linear-gradient(135deg, #F7A8BE 0%, #FFCBD8 100%);
+    --month-4:  linear-gradient(135deg, #E88FAF 0%, #F5B5C8 100%);
+    --month-5:  linear-gradient(135deg, #FFB8C5 0%, #FFC8D2 100%);
+    --month-6:  linear-gradient(135deg, #F0A0B8 0%, #FFD0DA 100%);
+    --month-7:  linear-gradient(135deg, #FF9EAF 0%, #F5C5D0 100%);
+    --month-8:  linear-gradient(135deg, #E8A5BC 0%, #FFCDD8 100%);
+    --month-9:  linear-gradient(135deg, #F0B0C2 0%, #FFD8E0 100%);
+    --month-10: linear-gradient(135deg, #DDA0B5 0%, #F5C0D0 100%);
+    --month-11: linear-gradient(135deg, #E8B8C8 0%, #FFE0E8 100%);
+}
+
+/* Cloud Theme */
+:root[data-theme="cloud"] {
+    --month-0:  linear-gradient(135deg, #7EB8E8 0%, #A8D4F0 100%);
+    --month-1:  linear-gradient(135deg, #8EC8F0 0%, #B8E0F5 100%);
+    --month-2:  linear-gradient(135deg, #6AAEDD 0%, #90C8EC 100%);
+    --month-3:  linear-gradient(135deg, #82C0E8 0%, #A8DCF0 100%);
+    --month-4:  linear-gradient(135deg, #70B5D8 0%, #98D0EC 100%);
+    --month-5:  linear-gradient(135deg, #8CCCE8 0%, #B0E0F0 100%);
+    --month-6:  linear-gradient(135deg, #78BDE0 0%, #A0D5EC 100%);
+    --month-7:  linear-gradient(135deg, #88C8E5 0%, #ACDCF0 100%);
+    --month-8:  linear-gradient(135deg, #6EB2D5 0%, #92C8E0 100%);
+    --month-9:  linear-gradient(135deg, #80C0E0 0%, #A4D8EC 100%);
+    --month-10: linear-gradient(135deg, #6AAADA 0%, #8EC5E8 100%);
+    --month-11: linear-gradient(135deg, #86C5E5 0%, #AADAF0 100%);
+}
+
+/* Minimal Theme */
+:root[data-theme="minimal"] {
+    --month-0:  linear-gradient(135deg, #B0B0B0 0%, #C8C8C8 100%);
+    --month-1:  linear-gradient(135deg, #A8A8A8 0%, #C0C0C0 100%);
+    --month-2:  linear-gradient(135deg, #B8B8B8 0%, #D0D0D0 100%);
+    --month-3:  linear-gradient(135deg, #A0A0A0 0%, #BEBEBE 100%);
+    --month-4:  linear-gradient(135deg, #B4B4B4 0%, #CACACA 100%);
+    --month-5:  linear-gradient(135deg, #ACACAC 0%, #C4C4C4 100%);
+    --month-6:  linear-gradient(135deg, #B0B0B0 0%, #C8C8C8 100%);
+    --month-7:  linear-gradient(135deg, #A8A8A8 0%, #C0C0C0 100%);
+    --month-8:  linear-gradient(135deg, #A4A4A4 0%, #BCBCBC 100%);
+    --month-9:  linear-gradient(135deg, #AEAEAE 0%, #C6C6C6 100%);
+    --month-10: linear-gradient(135deg, #A2A2A2 0%, #BABABA 100%);
+    --month-11: linear-gradient(135deg, #B2B2B2 0%, #CACACA 100%);
+}
+
+/* Применение градиентов */
+.month-card-beautiful.month-0  { background: var(--month-0); }
+.month-card-beautiful.month-1  { background: var(--month-1); }
+.month-card-beautiful.month-2  { background: var(--month-2); }
+.month-card-beautiful.month-3  { background: var(--month-3); }
+.month-card-beautiful.month-4  { background: var(--month-4); }
+.month-card-beautiful.month-5  { background: var(--month-5); }
+.month-card-beautiful.month-6  { background: var(--month-6); }
+.month-card-beautiful.month-7  { background: var(--month-7); }
+.month-card-beautiful.month-8  { background: var(--month-8); }
+.month-card-beautiful.month-9  { background: var(--month-9); }
+.month-card-beautiful.month-10 { background: var(--month-10); }
+.month-card-beautiful.month-11 { background: var(--month-11); }
+
+/* ============================================
+   RESPONSIVE - Адаптивность
+   ============================================ */
+
+@media (min-width: 768px) {
+    .year-title {
+        font-size: 32px;
+    }
+
+    .quarter-view {
+        padding: 0 24px 28px;
+    }
+
+    .quarter-title {
+        font-size: 20px;
+        margin-bottom: 24px;
+    }
+
+    .quarter-months {
+        gap: 20px;
+    }
+
+    .month-card-beautiful {
+        min-height: 160px;
+        padding: 28px;
+    }
+
+    .icon-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 360px) {
+    .quarter-months {
+        gap: 12px;
+    }
+
+    .month-card-beautiful {
+        min-height: 100px;
+    }
+}
+
+/* ============================================
+   PERFORMANCE - Оптимизация производительности
+   ============================================ */
+
+.month-card-beautiful,
+.quarter-view {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .month-card-beautiful,
+    .quarter-view,
+    .quarter-dot,
+    .nav-arrow,
+    .icon-btn {
+        transition: none !important;
+        animation: none !important;
+    }
+}

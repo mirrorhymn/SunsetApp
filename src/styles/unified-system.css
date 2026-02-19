@@ -1,0 +1,748 @@
+/* ЕДИНАЯ СИСТЕМА ДЛЯ ВСЕХ ОКОН - ПОЛНАЯ АДАПТИВНОСТЬ */
+
+/* ============================================
+   БАЗОВЫЕ КОНТЕЙНЕРЫ
+   ============================================ */
+
+.base-container {
+  width: 100vw;
+  width: 100dvw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* === АДАПТИВНЫЙ КОНТЕНТ === */
+.base-content {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+/* Мобильные - полноэкранный режим */
+@media (max-width: 767px) {
+  .base-content {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+}
+
+/* Планшеты и десктоп - правильное соотношение 2:1 (высота к ширине) */
+@media (min-width: 768px) {
+  .base-content {
+    /* Если высота = 1000px, то ширина = 500px (соотношение 2:1) */
+    max-width: min(520px, 55vw);
+    max-height: 95vh;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Высокие экраны - можно шире */
+@media (min-width: 768px) and (min-height: 900px) {
+  .base-content {
+    max-width: min(540px, 52vw);
+    max-height: 92vh;
+  }
+}
+
+/* Квадратные экраны - ограничиваем ширину */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .base-content {
+    max-width: min(480px, 48vw);
+    max-height: 88vh;
+  }
+}
+
+/* Широкие экраны (16:9) - ещё уже */
+@media (min-width: 768px) and (min-aspect-ratio: 16/9) {
+  .base-content {
+    max-width: min(450px, 45vw);
+    max-height: 85vh;
+  }
+}
+
+/* Супер-широкие экраны (21:9) - максимально узко */
+@media (min-width: 768px) and (min-aspect-ratio: 21/9) {
+  .base-content {
+    max-width: min(420px, 42vw);
+    max-height: 82vh;
+  }
+}
+
+/* ============================================
+   СТРУКТУРА LAYOUT
+   ============================================ */
+
+.base-header {
+  flex-shrink: 0;
+  flex-grow: 0;
+  padding: 12px 16px;
+  background: transparent;
+  z-index: 10;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .base-header {
+    padding: 16px 20px;
+  }
+}
+
+.base-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+  padding: 0;
+}
+
+/* Убираем скроллбар на мобильных */
+.base-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.base-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Кастомный скроллбар на десктопе */
+@media (min-width: 768px) {
+  .base-scroll::-webkit-scrollbar {
+    width: 6px;
+    display: block;
+  }
+  
+  .base-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .base-scroll::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 3px;
+  }
+  
+  .base-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+}
+
+.base-footer {
+  flex-shrink: 0;
+  flex-grow: 0;
+  padding: 12px 16px;
+  background: transparent;
+  z-index: 10;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .base-footer {
+    padding: 16px 20px;
+  }
+}
+
+/* ============================================
+   TIMELINE CONTAINER - АДАПТИВНЫЙ
+   ============================================ */
+
+.timeline-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: calc(100% - 32px);
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 12px 8px;
+  margin: 0 16px 16px 16px;
+  box-shadow: 0 8px 32px var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .timeline-container {
+    margin: 0 20px 20px 20px;
+    width: calc(100% - 40px);
+    padding: 16px 12px;
+  }
+}
+
+/* Timeline Wrapper - точная высота */
+.timeline-wrapper {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================
+   BEAKER И TIME LABELS - МАСШТАБИРУЕМЫЕ
+   ============================================ */
+
+.timeline-labels {
+  width: 40px;
+  flex-shrink: 0;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .timeline-labels {
+    width: 50px;
+    padding-right: 6px;
+  }
+}
+
+.time-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 9px;
+  color: var(--text);
+  font-weight: 700;
+  user-select: none;
+  background: var(--time-label-bg);
+  border-radius: 5px;
+  padding: 0 3px;
+  margin-bottom: 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--glass-border);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.time-label:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .time-label {
+    font-size: 10px;
+    padding: 0 4px;
+  }
+}
+
+/* Beaker - адаптируется к высоте */
+.beaker-container {
+  width: 50px;
+  position: relative;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .beaker-container {
+    width: 60px;
+  }
+}
+
+.beaker-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  border: 2.5px solid var(--glass-border);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 3px 24px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 24px rgba(255, 255, 255, 0.25),
+    0 8px 24px var(--shadow);
+}
+
+@media (min-width: 768px) {
+  .beaker-glass {
+    border-radius: 30px;
+    border-width: 3px;
+  }
+}
+
+/* Info Panel - масштабируемый */
+.info-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-left: 8px;
+}
+
+@media (min-width: 768px) {
+  .info-panel {
+    padding-left: 12px;
+  }
+}
+
+/* ============================================
+   WEEKS LIST - ВСЕ НЕДЕЛИ ВИДНЫ БЕЗ СКРОЛЛА
+   ============================================ */
+
+.weeks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow: visible !important;
+  flex: 1;
+}
+
+@media (max-width: 360px) {
+  .weeks-list {
+    padding: 6px;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .weeks-list {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* Week Card - компактная карточка с видимыми днями */
+.week-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* Высота распределяется равномерно между неделями */
+  height: 100%;
+}
+
+@media (max-width: 360px) {
+  .week-card {
+    padding: 6px;
+    gap: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .week-card {
+    padding: 10px;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .week-card {
+    padding: 12px;
+    gap: 8px;
+  }
+}
+
+/* Week Header */
+.week-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+  min-height: 24px;
+  max-height: 28px;
+}
+
+.week-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.week-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .week-name {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 768px) {
+  .week-name {
+    font-size: 13px;
+  }
+}
+
+.week-name-input {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  padding: 2px 6px;
+  width: 100%;
+  outline: none;
+}
+
+.week-actions {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.week-action-btn {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.week-action-btn:active {
+  transform: scale(0.9);
+}
+
+/* Week Days Header */
+.week-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  flex-shrink: 0;
+  min-height: 14px;
+  max-height: 18px;
+  align-items: center;
+}
+
+.day-label {
+  font-size: clamp(8px, 1.5vw, 10px);
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+@media (max-width: 360px) {
+  .day-label {
+    font-size: 7px;
+    letter-spacing: 0px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .week-days-header {
+    min-height: 16px;
+    max-height: 20px;
+  }
+}
+
+/* Week Days Grid - КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ для видимости дней */
+.week-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  /* Явно задаем минимальную высоту чтобы дни были видны */
+  min-height: 40px;
+}
+
+@media (max-width: 360px) {
+  .week-days-grid {
+    gap: 2px;
+    min-height: 35px;
+  }
+}
+
+@media (min-width: 768px) {
+  .week-days-grid {
+    gap: 4px;
+    min-height: 50px;
+  }
+}
+
+/* Day Cell - компактные но видимые ячейки */
+.day-cell {
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.4);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.day-cell:active {
+  transform: scale(0.9);
+}
+
+.day-cell.today {
+  border-color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.1);
+}
+
+.day-number {
+  font-size: clamp(10px, 2.2vw, 14px);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1;
+}
+
+.day-dot {
+  width: clamp(2px, 0.4vw, 3px);
+  height: clamp(2px, 0.4vw, 3px);
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: clamp(1px, 0.2vw, 2px);
+}
+
+/* ============================================
+   SETTINGS & PROFILE
+   ============================================ */
+
+.settings-content {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 360px) {
+  .settings-content {
+    padding: 0 12px 12px;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .settings-content {
+    padding: 0 20px 20px;
+  }
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.profile-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--button-gradient);
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  padding: 0 8px;
+  word-break: break-word;
+}
+
+/* Theme Grid */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .theme-grid {
+    gap: 12px;
+  }
+}
+
+.theme-card {
+  aspect-ratio: 1;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 0;
+}
+
+.theme-card:active {
+  transform: scale(0.95);
+}
+
+.theme-card.active {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+}
+
+.theme-emoji {
+  font-size: clamp(24px, 6vw, 32px);
+  line-height: 1;
+}
+
+.theme-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+/* ============================================
+   WELCOME & AUTH SCREENS
+   ============================================ */
+
+.welcome-wrapper,
+.auth-wrapper {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ============================================
+   ЗАЩИТА ОТ ПЕРЕПОЛНЕНИЯ
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+.base-container * {
+  max-width: 100%;
+}
+
+html, body {
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.base-content > * {
+  margin: 0;
+}
+
+.base-header + .base-scroll {
+  margin-top: 0;
+}
+
+.base-scroll + .base-footer {
+  margin-top: 0;
+}
+
+/* ============================================
+   ПРЕДОТВРАЩЕНИЕ ГОРИЗОНТАЛЬНОЙ ПРОКРУТКИ
+   ============================================ */
+
+body {
+  overflow-x: hidden;
+  position: relative;
+}
+
+.base-container,
+.base-content,
+.base-scroll {
+  overflow-x: hidden;
+}

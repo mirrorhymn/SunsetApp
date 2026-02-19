@@ -1,0 +1,309 @@
+/* КРАСИВЫЕ МЕСЯЦЫ как на фото */
+
+/* Импорт шрифта Inter для месяцев */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+
+
+.year-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.year-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.year-edit-btn {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.year-tag {
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.year-tag-input {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 4px 8px;
+    width: 120px;
+    outline: none;
+    font-family: inherit;
+}
+
+.year-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Quarter Navigation */
+
+
+.nav-arrow {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.nav-arrow:disabled {
+    opacity: 0.3;
+}
+
+.quarter-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.quarter-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--glass-border);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quarter-dot.active {
+    width: 32px;
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+
+.quarter-months-beautiful::-webkit-scrollbar {
+    width: 4px;
+}
+
+.quarter-months-beautiful::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 2px;
+}
+
+.quarter-months-beautiful::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ============================================
+   ТЕМАТИЧЕСКИЕ ГРАДИЕНТЫ ДЛЯ МЕСЯЦЕВ
+   Адаптируются под текущую тему приложения
+   ============================================ */
+
+/* === ТЕМА SAKURA === */
+:root[data-theme="sakura"] {
+    --month-0:  linear-gradient(135deg, #FFB6C8 0%, #E8A0B8 100%);  /* Янв — тёплый роза */
+    --month-1:  linear-gradient(135deg, #FF9EB5 0%, #F0B8C8 100%);  /* Фев — розовый */
+    --month-2:  linear-gradient(135deg, #F5C6D0 0%, #FFD4DD 100%);  /* Мар — светло-роза */
+    --month-3:  linear-gradient(135deg, #F7A8BE 0%, #FFCBD8 100%);  /* Апр — персик-роза */
+    --month-4:  linear-gradient(135deg, #E88FAF 0%, #F5B5C8 100%);  /* Май — насыщенная роза */
+    --month-5:  linear-gradient(135deg, #FFB8C5 0%, #FFC8D2 100%);  /* Июн — мягкая роза */
+    --month-6:  linear-gradient(135deg, #F0A0B8 0%, #FFD0DA 100%);  /* Июл — розовый сакура */
+    --month-7:  linear-gradient(135deg, #FF9EAF 0%, #F5C5D0 100%);  /* Авг — тёплый розовый */
+    --month-8:  linear-gradient(135deg, #E8A5BC 0%, #FFCDD8 100%);  /* Сен — осенняя роза */
+    --month-9:  linear-gradient(135deg, #F0B0C2 0%, #FFD8E0 100%);  /* Окт — светлая роза */
+    --month-10: linear-gradient(135deg, #DDA0B5 0%, #F5C0D0 100%);  /* Ноя — прохладная роза */
+    --month-11: linear-gradient(135deg, #E8B8C8 0%, #FFE0E8 100%);  /* Дек — зимняя роза */
+}
+
+/* === ТЕМА CLOUD === */
+:root[data-theme="cloud"] {
+    --month-0:  linear-gradient(135deg, #7EB8E8 0%, #A8D4F0 100%);  /* Янв — зимнее небо */
+    --month-1:  linear-gradient(135deg, #8EC8F0 0%, #B8E0F5 100%);  /* Фев — светлое облако */
+    --month-2:  linear-gradient(135deg, #6AAEDD 0%, #90C8EC 100%);  /* Мар — весенний голубой */
+    --month-3:  linear-gradient(135deg, #82C0E8 0%, #A8DCF0 100%);  /* Апр — ясное небо */
+    --month-4:  linear-gradient(135deg, #70B5D8 0%, #98D0EC 100%);  /* Май — насыщенный голубой */
+    --month-5:  linear-gradient(135deg, #8CCCE8 0%, #B0E0F0 100%);  /* Июн — летнее небо */
+    --month-6:  linear-gradient(135deg, #78BDE0 0%, #A0D5EC 100%);  /* Июл — яркий голубой */
+    --month-7:  linear-gradient(135deg, #88C8E5 0%, #ACDCF0 100%);  /* Авг — тёплый голубой */
+    --month-8:  linear-gradient(135deg, #6EB2D5 0%, #92C8E0 100%);  /* Сен — осенний голубой */
+    --month-9:  linear-gradient(135deg, #80C0E0 0%, #A4D8EC 100%);  /* Окт — облачный */
+    --month-10: linear-gradient(135deg, #6AAADA 0%, #8EC5E8 100%);  /* Ноя — прохладный голубой */
+    --month-11: linear-gradient(135deg, #86C5E5 0%, #AADAF0 100%);  /* Дек — зимний облак */
+}
+
+/* === ТЕМА MINIMAL === */
+:root[data-theme="minimal"] {
+    --month-0:  linear-gradient(135deg, #B0B0B0 0%, #C8C8C8 100%);  /* Янв */
+    --month-1:  linear-gradient(135deg, #A8A8A8 0%, #C0C0C0 100%);  /* Фев */
+    --month-2:  linear-gradient(135deg, #B8B8B8 0%, #D0D0D0 100%);  /* Мар */
+    --month-3:  linear-gradient(135deg, #A0A0A0 0%, #BEBEBE 100%);  /* Апр */
+    --month-4:  linear-gradient(135deg, #B4B4B4 0%, #CACACA 100%);  /* Май */
+    --month-5:  linear-gradient(135deg, #ACACAC 0%, #C4C4C4 100%);  /* Июн */
+    --month-6:  linear-gradient(135deg, #B0B0B0 0%, #C8C8C8 100%);  /* Июл */
+    --month-7:  linear-gradient(135deg, #A8A8A8 0%, #C0C0C0 100%);  /* Авг */
+    --month-8:  linear-gradient(135deg, #A4A4A4 0%, #BCBCBC 100%);  /* Сен */
+    --month-9:  linear-gradient(135deg, #AEAEAE 0%, #C6C6C6 100%);  /* Окт */
+    --month-10: linear-gradient(135deg, #A2A2A2 0%, #BABABA 100%);  /* Ноя */
+    --month-11: linear-gradient(135deg, #B2B2B2 0%, #CACACA 100%);  /* Дек */
+}
+
+/* БОЛЬШАЯ КРАСИВАЯ КАРТОЧКА МЕСЯЦА */
+.month-card-beautiful {
+    min-height: 120px;
+    border-radius: 24px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Применяем тематические градиенты через CSS variables */
+.month-card-beautiful.month-0  { background: var(--month-0); }
+.month-card-beautiful.month-1  { background: var(--month-1); }
+.month-card-beautiful.month-2  { background: var(--month-2); }
+.month-card-beautiful.month-3  { background: var(--month-3); }
+.month-card-beautiful.month-4  { background: var(--month-4); }
+.month-card-beautiful.month-5  { background: var(--month-5); }
+.month-card-beautiful.month-6  { background: var(--month-6); }
+.month-card-beautiful.month-7  { background: var(--month-7); }
+.month-card-beautiful.month-8  { background: var(--month-8); }
+.month-card-beautiful.month-9  { background: var(--month-9); }
+.month-card-beautiful.month-10 { background: var(--month-10); }
+.month-card-beautiful.month-11 { background: var(--month-11); }
+
+.month-card-beautiful:active {
+    transform: scale(0.98);
+}
+
+.month-card-beautiful.current-month {
+    box-shadow: 0 0 0 3px var(--primary), 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Header месяца */
+.month-card-header-beautiful {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.month-card-name-beautiful {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.month-action-btn-beautiful {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(8px);
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Подпись месяца */
+.month-note-beautiful {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 8px;
+    min-height: 20px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    word-break: break-word;
+}
+
+.month-note-placeholder-beautiful {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    cursor: pointer;
+}
+
+.month-note-input {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 6px 10px;
+    width: 100%;
+    outline: none;
+    font-family: inherit;
+}
+
+.month-note-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+    .quarter-page {
+        padding: 0 20px 24px;
+    }
+
+    .quarter-page-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .quarter-months-beautiful {
+        gap: 20px;
+        padding: 8px 8px 20px 8px;
+    }
+
+    .month-card-beautiful {
+        min-height: 140px;
+        padding: 24px;
+    }
+
+    .month-card-name-beautiful {
+        font-size: 26px;
+    }
+
+    .month-note-beautiful {
+        font-size: 14px;
+    }
+}

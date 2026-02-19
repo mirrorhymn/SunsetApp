@@ -1,0 +1,342 @@
+/* ФИКСЫ ДЛЯ ШИРОКИХ ЭКРАНОВ */
+
+/* ============================================
+   ПРАВИЛЬНОЕ ОГРАНИЧЕНИЕ ШИРИНЫ
+   ============================================ */
+
+/* Дополнительная защита от чрезмерного сужения */
+@media (min-width: 1200px) {
+  .base-content {
+    /* Разумное ограничение для больших мониторов */
+    max-width: min(500px, 48vw) !important;
+    max-height: 90vh !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .base-content {
+    /* На 4K и ультраширокихэкранах */
+    max-width: min(480px, 45vw) !important;
+    max-height: 88vh !important;
+  }
+}
+
+/* ============================================
+   YEAR VIEW - ОПТИМАЛЬНЫЕ КАРТОЧКИ МЕСЯЦЕВ
+   ============================================ */
+
+/* Quarter Page - не растягиваем */
+.quarter-page {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Ограничиваем максимальную ширину контента внутри */
+.quarter-months-beautiful {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Карточки месяцев - сбалансированные пропорции */
+.month-card-beautiful {
+  /* Соотношение примерно 2.5:1 (ширина:высота) */
+  max-height: min(calc(100vw / 2.5), 220px);
+}
+
+@media (min-width: 768px) {
+  .month-card-beautiful {
+    /* На больших экранах - оптимальное ограничение */
+    max-height: min(calc(520px / 2.8), 200px);
+  }
+}
+
+/* ============================================
+   MONTH VIEW - НЕДЕЛИ ОПТИМАЛЬНОГО РАЗМЕРА
+   ============================================ */
+
+.weeks-list {
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Week Card - сбалансированные ограничения высоты */
+.week-card {
+  /* На широких экранах оптимальная высота */
+  max-height: 200px;
+}
+
+@media (min-width: 768px) {
+  .week-card {
+    max-height: min(calc((95vh - 180px) / 5.2), 180px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .week-card {
+    max-height: min(calc((90vh - 180px) / 5.2), 175px);
+  }
+}
+
+/* ============================================
+   DAY CELLS - АДАПТИВНЫЙ РАЗМЕР ПО ВЫСОТЕ
+   ============================================ */
+
+/* Дни недели - привязываем к реальной высоте grid */
+.week-days-grid {
+  /* Убеждаемся что grid заполняет пространство */
+  height: 100%;
+  width: 100%;
+  align-content: stretch;
+}
+
+.day-cell {
+  /* Строгая привязка к размеру */
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  
+  /* Размеры относительны к контейнеру */
+  container-type: size;
+}
+
+/* Текст внутри day-cell масштабируется относительно ячейки */
+.day-cell .day-number {
+  /* Используем относительные единицы */
+  font-size: max(10px, min(0.35em, 16px));
+  line-height: 1;
+}
+
+.day-cell .day-dot {
+  width: max(2px, min(0.08em, 4px));
+  height: max(2px, min(0.08em, 4px));
+  margin-top: max(1px, min(0.05em, 3px));
+}
+
+/* ============================================
+   НАВИГАЦИЯ - КОМПАКТНЕЕ НА ШИРОКИХ ЭКРАНАХ
+   ============================================ */
+
+@media (min-width: 1024px) {
+  .navigation-bar {
+    padding: 12px 16px;
+  }
+  
+  .base-header {
+    padding: 14px 18px;
+  }
+}
+
+/* ============================================
+   YEAR HEADER - НЕ РАСТЯГИВАЕТСЯ
+   ============================================ */
+
+.year-header {
+  max-width: 100%;
+  padding: 0;
+}
+
+.year-title-row {
+  justify-content: flex-start;
+  max-width: 100%;
+}
+
+/* ============================================
+   QUARTER NAVIGATION - ЦЕНТРИРОВАНО
+   ============================================ */
+
+.quarter-nav {
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+/* ============================================
+   ЗАЩИТА ОТ ЧРЕЗМЕРНОГО РАСТЯГИВАНИЯ ТЕКСТА
+   ============================================ */
+
+.week-name,
+.month-card-name-beautiful,
+.nav-title {
+  /* Ограничиваем максимальный размер шрифта */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Адаптивные размеры с учётом соотношения сторон */
+@media (min-aspect-ratio: 16/9) {
+  .week-name {
+    font-size: clamp(13px, 2.5vmin, 15px) !important;
+  }
+  
+  .day-number {
+    font-size: clamp(11px, 2vmin, 14px) !important;
+  }
+  
+  .day-label {
+    font-size: clamp(8px, 1.5vmin, 10px) !important;
+  }
+  
+  .month-card-name-beautiful {
+    font-size: clamp(16px, 3vmin, 20px) !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR - ВИДИМЫЙ НА ШИРОКИХ ЭКРАНАХ
+   ============================================ */
+
+@media (min-width: 1024px) {
+  .base-scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .base-scroll::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+  }
+  
+  .base-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--text);
+  }
+}
+
+/* ============================================
+   ДОПОЛНИТЕЛЬНАЯ ЗАЩИТА КОНТЕНТА
+   ============================================ */
+
+/* Все основные контейнеры */
+.base-header,
+.base-scroll,
+.base-footer,
+.weeks-list,
+.quarter-months-beautiful,
+.timeline-container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Grid элементы не выходят за пределы */
+.week-days-grid,
+.week-days-header,
+.quarter-indicators {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Flex элементы не растягиваются */
+.week-header,
+.week-actions,
+.month-card-header-beautiful,
+.navigation-bar {
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* ============================================
+   ОПТИМИЗАЦИЯ ДЛЯ БОЛЬШИХ МОНИТОРОВ
+   ============================================ */
+
+/* На мониторах 1920x1080 и больше */
+@media (min-width: 1920px) {
+  .base-content {
+    /* Разумное ограничение на больших мониторах */
+    max-width: min(500px, 45vw) !important;
+    max-height: 88vh !important;
+  }
+  
+  /* Отступы остаются стандартными */
+  .base-header,
+  .base-footer {
+    padding: 14px 18px;
+  }
+  
+  .weeks-list {
+    gap: 12px;
+  }
+  
+  .week-card {
+    padding: 14px;
+    max-height: 160px;
+  }
+}
+
+/* На 4K мониторах (3840x2160) */
+@media (min-width: 3840px) {
+  .base-content {
+    max-width: min(520px, 42vw) !important;
+    max-height: 85vh !important;
+  }
+}
+
+/* ============================================
+   АЛЬБОМНАЯ ОРИЕНТАЦИЯ (LANDSCAPE)
+   ============================================ */
+
+@media (orientation: landscape) and (max-height: 768px) {
+  .base-content {
+    /* На ноутбуках в альбомной ориентации */
+    max-height: 90vh;
+  }
+  
+  .week-card {
+    min-height: 100px;
+    max-height: 130px;
+  }
+  
+  .month-card-beautiful {
+    min-height: 90px;
+    max-height: 140px;
+  }
+}
+
+/* ============================================
+   ВЕРТИКАЛЬНЫЕ МОНИТОРЫ (PORTRAIT)
+   ============================================ */
+
+@media (orientation: portrait) and (min-width: 768px) {
+  .base-content {
+    /* На вертикальных планшетах/мониторах */
+    max-width: min(calc(92vh / 2.2), 520px);
+  }
+  
+  .week-card {
+    max-height: 170px;
+  }
+  
+  .month-card-beautiful {
+    max-height: 165px;
+  }
+}
+
+/* ============================================
+   TOUCH TARGETS - МИНИМАЛЬНЫЕ РАЗМЕРЫ
+   ============================================ */
+
+@media (pointer: coarse) {
+  /* На touch-устройствах */
+  .day-cell,
+  .week-action-btn,
+  .nav-back-button,
+  .month-action-btn-beautiful {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ============================================
+   HIGH DPI DISPLAYS
+   ============================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* На Retina/HiDPI экранах делаем границы тоньше */
+  .week-card,
+  .day-cell,
+  .month-card-beautiful {
+    border-width: 1px;
+  }
+  
+  .beaker-glass {
+    border-width: 2px;
+  }
+}
